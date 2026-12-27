@@ -1,0 +1,22 @@
+# Build artifacts
+build/
+*.exe
+*.o
+*.obj
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+
+# Logs and temporary outputs
+logs/
+*.log
+*.tmp
+
+# IDE / editor files
+.vscode/
+.idea/
+
+# Archives and environment
+*.zip
+.env
