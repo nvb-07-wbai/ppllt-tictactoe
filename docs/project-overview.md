@@ -13,15 +13,14 @@ Standard Tic-Tac-Toe is played on a fixed `3x3` grid with a win condition of `3`
 
 ## 2. Academic Context and Methodology Progression
 
-This repository is a cleaned, public portfolio copy of a university major assignment for **Programming Methodology (*Phương pháp luận lập trình*)**. The course structures the same generalized Tic-Tac-Toe problem across three progressive programming paradigms:
+This repository is a cleaned, public portfolio copy of a university major assignment for **Programming Methodology (*Phương pháp luận lập trình*)**. The course builds the generalized Tic-Tac-Toe problem progressively across programming paradigms:
 
 | Level | Paradigm | Architectural Goal | Status in This Repository |
 | :--- | :--- | :--- | :--- |
 | **Level 1** | Procedural Programming | Five-module functional decomposition (`Engine`, `Logic`, `Interaction`, `Renderer`, `Bot`), CLI parsing, logging, and automated judge mode (`<winner> <turns>`) | Complete (ported inside the Level 2 OOP architecture) |
 | **Level 2** | Object-Oriented Programming & GUI | Multi-file OOP applying encapsulation, inheritance, abstraction, and polymorphism; `BotFactory` factory pattern; dual Terminal and SDL2 interfaces behind `I_Renderer` and `I_Interaction` | Complete (with known design limitations documented in [requirements-mapping.md](requirements-mapping.md)) |
-| **Level 3** | Functional Programming *(bonus/optional)* | Functional Core / Imperative Shell (`src/core/`, `src/shell/`), immutable `GameState`, higher-order combinators (`pipe`, `compose`, `curry`), dependency-injected logger/RNG, formal proofs or parallel evaluation | **Not implemented** |
 
-> **Scope note:** No standalone single-file procedural Level 1 submission (`game.cpp`) is stored here; all Level 1 capabilities live inside the modular Level 2 C++20 codebase. Zero Level 3 code is implemented in this repository.
+> **Scope note:** No standalone single-file procedural Level 1 submission (`game.cpp`) is stored here; all Level 1 capabilities live inside the modular Level 2 C++20 codebase.
 
 ## 3. Assignment Objectives
 
@@ -40,7 +39,6 @@ This repository is a cleaned, public portfolio copy of a university major assign
 - Expected optional media layout documentation in [`assets/README.md`](../assets/README.md)
 
 ### Explicitly Out of Scope or Excluded
-- **Level 3 (Functional Programming):** Not implemented (`src/core/`, `src/shell/`, immutable state pipelines, `-p`/`-s` CLI flags, formal proofs, parallel bot evaluation).
 - **Third-party media assets:** Audio tracks, voice lines, commercial fonts, and derived artwork used in the original course demo are excluded from this public repository due to third-party copyright/licensing constraints. See [`assets/README.md`](../assets/README.md) for the expected directory layout and graceful fallback behavior.
 - **No fabricated open-source license:** Because this repository publishes academic coursework and documents excluded third-party asset expectations, no `LICENSE` file claiming MIT/Apache licensing is included.
 - **Course grading harness and private archives:** Original instructor `grader.py`, raw session logs containing local environment paths, and course report PDFs are excluded.

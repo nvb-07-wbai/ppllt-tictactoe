@@ -12,7 +12,6 @@ This repository is a cleaned public portfolio copy of a university major assignm
 | :--- | :--- | :--- | :--- |
 | **Level 1** | Procedural Programming | Generalized `N x N` board, `EndRule`, PvP/PvE/EvE, 3 bot tiers, CLI parsing, logging, judge mode (`<winner> <turns>`) | Complete *(integrated into the Level 2 OOP codebase)* |
 | **Level 2** | OOP & SDL2 GUI | 4 OOP pillars, `BotFactory`, dual `I_Renderer` / `I_Interaction` frontends (Terminal & SDL2), CMake build | Complete *(see [Limitations](#limitations))* |
-| **Level 3** | Functional Programming *(bonus)* | Functional Core / Imperative Shell (`src/core/`, `src/shell/`), immutable state pipelines, parallel evaluation / formal proofs | **Not implemented** |
 
 See [docs/project-overview.md](docs/project-overview.md) and [docs/requirements-mapping.md](docs/requirements-mapping.md) for the full requirement traceability matrix.
 
@@ -101,7 +100,7 @@ ppllt-tictactoe/
 │   └── README.md               # Optional third-party media layout & fallback rules
 ├── docs/
 │   ├── architecture.md         # Module design, OOP pillars, bot algorithms, diagrams
-│   ├── development-notes.md    # Setup, bugfix log, testing notes, Level 3 scope
+│   ├── development-notes.md    # Setup, bugfix log, and testing notes
 │   ├── project-overview.md     # Problem statement, academic context, scope
 │   ├── requirements-mapping.md # Level 1–3 traceability matrix
 │   └── screenshots/            # Vetted, metadata-free course demo screenshots
@@ -273,7 +272,6 @@ Verified results on the Terminal-only build (`g++ -std=c++20 -Wall -Wextra -O2 -
 
 ## Limitations
 
-- **Level 3 not implemented:** Functional Programming refactor (`src/core/`, `src/shell/`, immutable state pipelines, parallel evaluation, proofs) is 0% implemented.
 - **Third-party media excluded:** Original audio, voice lines, commercial fonts, and derivative artwork are omitted from the repository; see [assets/README.md](assets/README.md).
 - **`Engine` coupling:** `Engine` still inspects `config->gui_flag` in several places (e.g., menu ordering and idle callbacks), and `I_Interaction` includes GUI-specific methods stubbed as no-ops in `TerminalInteraction`.
 - **SDL2 runtime not verified locally:** `src/sdl/` was statically reviewed and patched surgically, but compiling/running SDL2 requires an environment with SDL2 development libraries installed.
@@ -282,7 +280,7 @@ Verified results on the Terminal-only build (`g++ -std=c++20 -Wall -Wextra -O2 -
 
 ## Academic Context & Attribution
 
-- **Course:** Programming Methodology (*Phương pháp luận lập trình*) — university major assignment (Level 1–2 completed; Level 3 bonus not implemented).
+- **Course:** Programming Methodology (*Phương pháp luận lập trình*) — university major assignment (Level 1–2 completed).
 - **Repository maintainer:** `WenBai (wbai)`
 - **Starter template acknowledgment:** Built upon the course starter template credited to `baluong.87` (preserved in `src/main.cpp` and `src/utils/config.cpp`).
 - **Licensing note:** No `LICENSE` file is included; third-party media assets from the original course demo are excluded as documented in [assets/README.md](assets/README.md).
@@ -293,8 +291,8 @@ Verified results on the Terminal-only build (`g++ -std=c++20 -Wall -Wextra -O2 -
 
 **PPLLT Tic-Tac-Toe** là bài tập lớn môn **Phương pháp luận lập trình** được viết bằng **C++20**, mở rộng trò chơi Tic-Tac-Toe trên bàn cờ `N x N` (`3 <= N <= 12`) với số quân thắng tùy chỉnh (`3 <= goal <= N`), luật đầu mở (`EndRule::NONE`, `OPEN_ONE`, `OPEN_TWO`), ba chế độ chơi (`PVP`, `PVE`, `EVE`) và ba cấp độ bot (`EASY`, `MEDIUM`, `HARD` dùng heuristic 1 bước đánh giá thế cờ, **không** dùng minimax sâu).
 
-- **Phạm vi hoàn thành:** Hoàn thành **Level 1** (tích hợp trong kiến trúc OOP) và **Level 2** (4 trụ cột OOP, `BotFactory`, hai giao diện Terminal và SDL2 qua `I_Renderer`/`I_Interaction`). **Level 3** (lập trình hàm) **chưa triển khai**.
+- **Phạm vi hoàn thành:** Hoàn thành **Level 1** (tích hợp trong kiến trúc OOP) và **Level 2** (4 trụ cột OOP, `BotFactory`, hai giao diện Terminal và SDL2 qua `I_Renderer`/`I_Interaction`).
 - **Tài nguyên media:** Nhạc nền, giọng lồng tiếng, font thương mại và hình ảnh phái sinh của bản demo gốc không được đưa vào repository công khai (xem [assets/README.md](assets/README.md)). Một số ảnh chụp màn hình sạch, đã kiểm tra không chứa thông tin cá nhân hay metadata, được lưu tại `docs/screenshots/`.
 - **Biên dịch & kiểm thử:** Hỗ trợ build đầy đủ SDL2 qua CMake (`ENABLE_SDL=ON`) và build Terminal-only (`-DENABLE_SDL=OFF` hoặc biên dịch trực tiếp bằng `g++`). Trên môi trường cục bộ không cài sẵn CMake/SDL2, bản Terminal-only đã biên dịch với **0 cảnh báo**, vượt qua **48/48** unit test (`build/test_core.exe`) và **7/7** test judge (`tests/run_tests.py`); bản SDL2 GUI chỉ được rà soát tĩnh và chưa chạy thực tế trong môi trường kiểm thử này.
-- **Hạn chế còn lại:** Level 3 chưa thực hiện; `Engine` vẫn còn nhánh kiểm tra `config->gui_flag` và `I_Interaction` vẫn chứa một số phương thức riêng cho GUI để trống bên Terminal.
+- **Hạn chế còn lại:** `Engine` vẫn còn nhánh kiểm tra `config->gui_flag` và `I_Interaction` vẫn chứa một số phương thức riêng cho GUI để trống bên Terminal.
 - **Ghi nhận:** Duy trì bởi `WenBai (wbai)`, dựa trên mã khung môn học của `baluong.87`. Repository không đính kèm file `LICENSE`.

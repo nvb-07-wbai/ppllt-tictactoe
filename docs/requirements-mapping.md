@@ -1,6 +1,6 @@
 # Requirements Mapping (Traceability Matrix)
 
-This document maps the authoritative **Level 1**, **Level 2**, and **Level 3** course assignment specifications for **Programming Methodology (*Phương pháp luận lập trình*)** to the actual implementation in this repository.
+This document maps the authoritative **Level 1** and **Level 2** course assignment specifications for **Programming Methodology (*Phương pháp luận lập trình*)** to the actual implementation in this repository.
 
 Status definitions:
 - **Implemented:** Fully realized in code and aligned with the specification.
@@ -40,20 +40,7 @@ Status definitions:
 
 ---
 
-## 3. Level 3 — Functional Programming Requirements (Bonus / Optional)
-
-| Requirement | Status | Evidence | Notes |
-| :--- | :--- | :--- | :--- |
-| Functional Core / Imperative Shell directory split (`src/core/`, `src/shell/`) | Missing | Absent from `src/` | Repository strictly preserves the Level 2 layout (`game/`, `terminal/`, `sdl/`, `utils/`). |
-| Tier 1 Task 1: Pure `core::logic`, immutable `applyMove`, `filter->map->reduce` pipeline, recursion | Missing | `src/game/logic.cpp` uses mutating `makeMove` and imperative loops | No immutable `Board`/`GameState` value types or `std::ranges` pipelines. |
-| Tier 1 Task 2: Pure `bot_pure` HOF (`makeBot` returning closures, explicit `Rng&` parameter) | Missing | `src/game/bot/*` uses OOP virtual classes and shared `generator` | No `BotFn` type or injected `Rng&`. |
-| Tier 1 Task 3: Instance-based `Logger` injected into `Engine` and `LogSink` HOF | Missing | `src/utils/logger.{h,cpp}` uses namespace-level static state | Not refactored to dependency-injected logger instances. |
-| Tier 2: Immutable `GameState`, `applyTurn`, fold/tail-recursive `playGame()`, `fp::pipe`/`compose`/`curry` | Missing | `src/game/engine.cpp` runs an imperative loop mutating `gameSetup.board` | No `pipeline.h` or FP combinators. |
-| Tier 3 (Branch A: formal proofs + property tests; OR Branch B: parallel bot evaluation, `-p`/`-s` flags, benchmarks) | Missing | Absent from `src/`, `tests/`, `CMakeLists.txt` | No `-p`/`--parallel`, `-s` seed flag, proofs, or parallel benchmarks. |
-
----
-
-## 4. Summary of Resolution vs. Remaining Limitations
+## 3. Summary of Resolution vs. Remaining Limitations
 
 ### Resolved During Repository Cleanup
 - Fixed Terminal EvE bot index display (`Bot 102`/`Bot 112` → `Bot 1`/`Bot 2`).
@@ -70,5 +57,3 @@ Status definitions:
 - `Engine` retains `config->gui_flag` branching across multiple sites instead of delegating all UI flow differences strictly behind interfaces.
 - `I_Interaction` includes GUI-oriented methods (`selectTitleAction`, `selectSettings`) that are no-ops in `TerminalInteraction`.
 - `SDLRenderer::showResult` contains an internal `SDL_PollEvent` loop and prints ANSI status lines to `std::cout`.
-- `Logger` uses static/namespace state rather than instance injection (which would only be required by Level 3).
-- Level 3 (Functional Programming) is **0% implemented**.
